@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace SmartHotelBackend.DTOs;
 
 // ── Orders ────────────────────────────────────────────────────
@@ -16,7 +18,7 @@ public record OrderItemDto(
     string? TableNumber
 );
 
-public record UpdateOrderStatusRequest(string Status);
+public record UpdateOrderStatusRequest([property: JsonPropertyName("status")] string Status);
 
 // ── Payment ───────────────────────────────────────────────────
 public record CreatePaymentRequest(
